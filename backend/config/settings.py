@@ -27,7 +27,7 @@ OPENAI_TRANSCRIPTION_MODEL = "whisper-1"
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-m18&h#c^-%i_helzv@fww!jy60dzdnx_2cy66c=c97yxha!!s@'
+SECRET_KEY = env("SECRET_KEY", default="")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
