@@ -99,11 +99,22 @@ function isPendingAction(action) {
   );
 }
 
+function getPlanErrorCode(status, data) {
+  if (status !== 403) return null;
+
+  const code = data?.code ?? data?.detail?.code;
+
+  return code === "assistant_plan_required" || code === "pro_plan_required"
+    ? code
+    : null;
+}
+
 export default function AssistantPanel({
   token,
   onSessionExpired,
   onAppointmentsChanged,
   isOpen = true,
+  plansHref,
 }) {
   const { t, i18n } = useTranslation();
 
@@ -278,13 +289,19 @@ export default function AssistantPanel({
       }
     }
 
+    function reportError(err, fallback) {
+      setError(
+        err?.planCode ? { planCode: err.planCode } : err?.message || fallback,
+      );
+    }
+
     function fail(err) {
       stop();
 
       if (!disposed) {
-        setError(
-          err?.message ||
-            translate("voiceFailed", "Голосовой режим остановлен."),
+        reportError(
+          err,
+          translate("voiceFailed", "Голосовой режим остановлен."),
         );
       }
     }
@@ -355,6 +372,13 @@ export default function AssistantPanel({
         }
 
         if (!response.ok) {
+          const planCode = getPlanErrorCode(response.status, data);
+          if (planCode) {
+            const err = new Error(planCode);
+            err.planCode = planCode;
+            throw err;
+          }
+
           throw new Error(formatApiError(data, response.status));
         }
 
@@ -470,6 +494,17 @@ export default function AssistantPanel({
               stop();
               callbacksRef.current.onSessionExpired?.();
               return;
+            }
+
+            if (response.status === 403) {
+              const data = await response.json().catch(() => null);
+              if (finished || !isCurrent(id)) return;
+
+              const planCode = getPlanErrorCode(response.status, data);
+              if (planCode) {
+                fail({ planCode });
+                return;
+              }
             }
 
             const contentType = response.headers.get("Content-Type") || "";
@@ -1249,9 +1284,9 @@ export default function AssistantPanel({
         if (isCurrent(id)) {
           if (fromVoice) stop();
 
-          setError(
-            err?.message ||
-              translate("actionFailed", "Не удалось обработать действие."),
+          reportError(
+            err,
+            translate("actionFailed", "Не удалось обработать действие."),
           );
         }
       } finally {
@@ -1370,6 +1405,31 @@ export default function AssistantPanel({
     thinking: tr("thinking", "Думаю…"),
     speaking: tr("speaking", "Отвечаю…"),
   };
+
+  const planCode = typeof error === "object" ? error?.planCode : null;
+
+  const errorText =
+    planCode === "assistant_plan_required"
+      ? tr(
+          "assistantPlanRequired",
+          "Для чата и действий нужен тариф «Ассистент» или Pro.",
+        )
+      : planCode === "pro_plan_required"
+        ? tr("proPlanRequired", "Для голосового режима нужен тариф Pro.")
+        : error;
+
+  function renderError(className) {
+    if (!errorText) return null;
+
+    return (
+      <div className={className}>
+        <div role="alert">{errorText}</div>
+        {planCode && plansHref && (
+          <a href={plansHref}>{tr("viewPlans", "Посмотреть тарифы")}</a>
+        )}
+      </div>
+    );
+  }
 
   return (
     <>
@@ -1520,11 +1580,7 @@ export default function AssistantPanel({
           <div ref={bottomRef} />
         </div>
 
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
+        {isOpen && renderError("error")}
 
         <form className="assistant-form" onSubmit={handleSubmit}>
           <label htmlFor="assistant-message">
@@ -1568,11 +1624,7 @@ export default function AssistantPanel({
             className="app-voice-dock"
             aria-label={tr("voiceControls", "Голосовой помощник")}
           >
-            {error && !isOpen && (
-              <p className="app-voice-error" role="alert">
-                {error}
-              </p>
-            )}
+            {!isOpen && renderError("app-voice-error")}
 
             <div className="app-voice-controls" data-phase={phase}>
               <button

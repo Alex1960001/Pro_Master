@@ -22,6 +22,7 @@ from materials.models import Material
 from services.models import Service
 
 from .models import AssistantAction
+from .permissions import RequiresAssistantPlan
 from .translations import (
     error_payload,
     get_request_language,
@@ -753,7 +754,7 @@ def confirm_appointment_edit(*, request, action, language):
 
 
 class AssistantActionDecisionView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, RequiresAssistantPlan]
     decision = None
 
     @transaction.atomic

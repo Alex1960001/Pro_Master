@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: "0.0.0.0",
-    allowedHosts: ["litigation-layer-upc-trustees.trycloudflare.com"],
+    allowedHosts: ["tourist-feeds-comprehensive-wallace.trycloudflare.com"],
     proxy: {
       "/api": {
         target: "http://127.0.0.1:8000",

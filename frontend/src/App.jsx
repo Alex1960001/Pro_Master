@@ -18,8 +18,50 @@ import AppointmentHistory from "./AppointmentHistory";
 import AppointmentCalendar, { getCalendarRange } from "./AppointmentCalendar";
 import AssistantPanel from "./AssistantPanel";
 import { isUnfinishedAppointment } from "./appointmentStatus";
+import Subscriptions from "./Subscriptions";
 
 const CALENDAR_ZONE = "Europe/Prague";
+
+const SUBSCRIPTION_LABELS = {
+  ru: {
+    title: "Подписки",
+    chatLocked: "Письменный помощник доступен на тарифах Asistent и Pro.",
+    unknown: "Не удалось определить текущий тариф.",
+    viewPlans: "Посмотреть тарифы",
+  },
+  uk: {
+    title: "Підписки",
+    chatLocked: "Текстовий помічник доступний на тарифах Asistent і Pro.",
+    unknown: "Не вдалося визначити поточний тариф.",
+    viewPlans: "Переглянути тарифи",
+  },
+  cs: {
+    title: "Předplatné",
+    chatLocked: "Textový asistent je dostupný v tarifech Asistent a Pro.",
+    unknown: "Aktuální tarif se nepodařilo zjistit.",
+    viewPlans: "Zobrazit tarify",
+  },
+  en: {
+    title: "Subscriptions",
+    chatLocked:
+      "The text assistant is available on the Asistent and Pro plans.",
+    unknown: "Could not determine your current plan.",
+    viewPlans: "View plans",
+  },
+};
+
+function normalizePlanId(plan) {
+  switch (plan) {
+    case "assistant":
+    case "asistent":
+      return "asistent";
+    case "free":
+    case "pro":
+      return plan;
+    default:
+      return null;
+  }
+}
 
 function scrollToElement(id) {
   window.requestAnimationFrame(() => {
@@ -45,6 +87,9 @@ export default function App() {
 
   const locale =
     { ru: "ru-RU", uk: "uk-UA", cs: "cs-CZ", en: "en-GB" }[language] || "ru-RU";
+
+  const subscriptionLabels =
+    SUBSCRIPTION_LABELS[language] || SUBSCRIPTION_LABELS.en;
 
   const dateFormat = {
     format(date) {
@@ -100,6 +145,12 @@ export default function App() {
   const [reload, setReload] = useState(0);
   const [showForm, setShowForm] = useState(false);
   const [activeTab, setActiveTab] = useState("appointments");
+  const [effectivePlan, setEffectivePlan] = useState(null);
+
+  const activePlanId = normalizePlanId(effectivePlan);
+  const canUseChat = activePlanId === "asistent" || activePlanId === "pro";
+  const canUseVoice = activePlanId === "pro";
+
   const [updatingId, setUpdatingId] = useState(null);
   const [rescheduling, setRescheduling] = useState(null);
   const [editing, setEditing] = useState(null);
@@ -117,6 +168,7 @@ export default function App() {
     setFinishingSetup(false);
 
     setToken("");
+    setEffectivePlan(null);
     setShowLogin(false);
     setShowRegister(false);
     setPassword("");
@@ -190,6 +242,7 @@ export default function App() {
           setSetupStep(nextStep);
         }
 
+        setEffectivePlan(data.effective_plan ?? null);
         setProfileStatus("ready");
       } catch (err) {
         if (controller.signal.aborted) return;
@@ -464,6 +517,17 @@ export default function App() {
     } finally {
       setUpdatingId(null);
     }
+  }
+
+  function openTab(id) {
+    setActiveTab(id);
+    setShowForm(false);
+    setRescheduling(null);
+    setEditing(null);
+    setCompleting(null);
+    setSelectedAppointmentId(null);
+    setInitialStartsAt("");
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   if (!token && showRegister) {
@@ -748,23 +812,6 @@ export default function App() {
         </div>
 
         <div className="toolbar">
-          {activeTab === "appointments" && (
-            <button
-              type="button"
-              onClick={() => {
-                setRescheduling(null);
-                setEditing(null);
-                setCompleting(null);
-                setSelectedAppointmentId(null);
-                setInitialStartsAt("");
-                setShowForm(true);
-                scrollToAppointmentDetails();
-              }}
-            >
-              {t("appointments.create")}
-            </button>
-          )}
-
           <LanguageSwitcher />
           <button type="button" className="secondary" onClick={logout}>
             {t("auth.logout")}
@@ -807,22 +854,14 @@ export default function App() {
             t("assistant.title", { defaultValue: "Ассистент" }),
             "✦",
           ],
+          ["subscriptions", subscriptionLabels.title, "◇"],
         ].map(([id, title, icon]) => (
           <button
             key={id}
             type="button"
             className={`secondary app-nav-button ${activeTab === id ? "is-active" : ""}`}
             aria-pressed={activeTab === id}
-            onClick={() => {
-              setActiveTab(id);
-              setShowForm(false);
-              setRescheduling(null);
-              setEditing(null);
-              setCompleting(null);
-              setSelectedAppointmentId(null);
-              setInitialStartsAt("");
-              window.scrollTo({ top: 0, behavior: "instant" });
-            }}
+            onClick={() => openTab(id)}
           >
             <span className="app-nav-icon" aria-hidden="true">
               {icon}
@@ -1109,16 +1148,41 @@ export default function App() {
       {activeTab === "services" && <ServicesPanel token={token} />}
       {activeTab === "materials" && <MaterialsPanel token={token} />}
 
-      <AssistantPanel
-        token={token}
-        isOpen={activeTab === "assistant"}
-        onSessionExpired={() => {
-          logout();
-          setShowLogin(true);
-          setError(t("apiErrors.sessionExpired"));
-        }}
-        onAppointmentsChanged={() => setReload((value) => value + 1)}
-      />
+      {activeTab === "subscriptions" && (
+        <Subscriptions language={language} activePlanId={activePlanId} />
+      )}
+
+      {activeTab === "assistant" && !canUseChat && (
+        <section className="panel" aria-labelledby="assistant-access-heading">
+          <h2 id="assistant-access-heading">
+            {t("assistant.title", { defaultValue: "Ассистент" })}
+          </h2>
+
+          <p className="muted">
+            {activePlanId === null
+              ? subscriptionLabels.unknown
+              : subscriptionLabels.chatLocked}
+          </p>
+
+          <button type="button" onClick={() => openTab("subscriptions")}>
+            {subscriptionLabels.viewPlans}
+          </button>
+        </section>
+      )}
+
+      {canUseChat && (
+        <AssistantPanel
+          token={token}
+          isOpen={activeTab === "assistant"}
+          canUseVoice={canUseVoice}
+          onSessionExpired={() => {
+            logout();
+            setShowLogin(true);
+            setError(t("apiErrors.sessionExpired"));
+          }}
+          onAppointmentsChanged={() => setReload((value) => value + 1)}
+        />
+      )}
     </main>
   );
 }

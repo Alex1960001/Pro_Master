@@ -1,0 +1,23 @@
+.subscription-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.subscription-plan {
+  min-width: 0;
+  padding: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.subscription-plan h3 {
+  margin: 0;
+}
+
+.subscription-plan.is-current {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}

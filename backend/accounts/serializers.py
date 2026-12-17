@@ -6,6 +6,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from django.core.exceptions import ValidationError as DjangoValidationError
+from .models import get_effective_plan
 
 User = get_user_model()
 
@@ -34,6 +35,11 @@ class EmailTokenObtainPairSerializer(TokenObtainPairSerializer):
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    effective_plan = serializers.SerializerMethodField()
+
+    def get_effective_plan(self, obj):
+        return get_effective_plan(obj)
+
     class Meta:
         model = User
         fields = [
@@ -44,6 +50,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "currency",
             "timezone",
             "onboarding_completed",
+            "effective_plan",
         ]
         read_only_fields = ["id", "email"]
 

@@ -15,6 +15,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
+from .permissions import RequiresAssistantPlan, RequiresProPlan
 
 from clients.models import Client
 
@@ -73,7 +74,7 @@ class AssistantConversationInputSerializer(ChatInputSerializer):
 
 
 class AssistantChatView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, RequiresAssistantPlan]
     throttle_classes = [AssistantChatThrottle]
 
     TOOLS = [
@@ -578,7 +579,7 @@ class AssistantTranscriptionThrottle(UserRateThrottle):
 
 
 class AssistantTranscriptionView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, RequiresAssistantPlan]
     throttle_classes = [AssistantTranscriptionThrottle]
     parser_classes = [MultiPartParser]
 
@@ -717,7 +718,7 @@ class AssistantRealtimeTokenThrottle(UserRateThrottle):
 
 
 class AssistantRealtimeTokenView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, RequiresAssistantPlan]
     throttle_classes = [AssistantRealtimeTokenThrottle]
 
     def post(self, request):
@@ -806,7 +807,7 @@ class AssistantSpeechInputSerializer(drf_serializers.Serializer):
 
 
 class AssistantSpeechView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, RequiresAssistantPlan]
     throttle_classes = [AssistantSpeechThrottle]
 
     def post(self, request):
