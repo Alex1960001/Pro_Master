@@ -1,0 +1,48 @@
+const registrationTranslations = {
+  ru: {
+    title: "Регистрация",
+    displayName: "Имя",
+    submit: "Зарегистрироваться",
+    submitting: "Регистрируем…",
+    back: "Вернуться ко входу",
+    open: "Создать аккаунт",
+    success: "Аккаунт создан. Теперь войдите с вашим email и паролем.",
+    failed: "Не удалось зарегистрироваться. Попробуйте ещё раз.",
+    hint: "Избегайте распространённых паролей, только цифр и личных данных.",
+  },
+  uk: {
+    title: "Реєстрація",
+    displayName: "Ім’я",
+    submit: "Зареєструватися",
+    submitting: "Реєструємо…",
+    back: "Повернутися до входу",
+    open: "Створити обліковий запис",
+    success: "Обліковий запис створено. Увійдіть із вашою поштою та паролем.",
+    failed: "Не вдалося зареєструватися. Спробуйте ще раз.",
+    hint: "Уникайте поширених паролів, лише цифр та особистих даних.",
+  },
+  cs: {
+    title: "Registrace",
+    displayName: "Jméno",
+    submit: "Zaregistrovat se",
+    submitting: "Registrace…",
+    back: "Zpět na přihlášení",
+    open: "Vytvořit účet",
+    success: "Účet byl vytvořen. Přihlaste se pomocí svého e-mailu a hesla.",
+    failed: "Registrace se nezdařila. Zkuste to znovu.",
+    hint: "Vyhněte se běžným heslům, pouze číslicím a osobním údajům.",
+  },
+  en: {
+    title: "Registration",
+    displayName: "Name",
+    submit: "Sign up",
+    submitting: "Signing up…",
+    back: "Back to sign in",
+    open: "Create an account",
+    success: "Account created. Sign in with your email and password.",
+    failed: "Unable to sign up. Please try again.",
+    hint: "Avoid common passwords, digits only, and personal information.",
+  },
+};
+
+export default registrationTranslations;

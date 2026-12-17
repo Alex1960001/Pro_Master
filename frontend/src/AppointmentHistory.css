@@ -1,0 +1,205 @@
+.appointment-history,
+.appointment-history * {
+  box-sizing: border-box;
+}
+
+.appointment-history {
+  min-width: 0;
+}
+
+.appointment-history > h2 {
+  margin: 0 0 18px;
+}
+
+.appointment-history .history-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.appointment-history .history-filters > * {
+  min-width: 0;
+}
+
+.appointment-history .history-filters > button {
+  min-height: 48px;
+  margin: 0;
+  white-space: normal;
+}
+
+.appointment-history .history-filters > .error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.appointment-history .history-search {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.appointment-history .history-search label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.appointment-history .history-search input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+}
+
+.appointment-history .appointment-history-notice {
+  margin: 16px 0;
+  padding: 12px 14px;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.appointment-history .procedure-history-list {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin-top: 18px;
+}
+
+.appointment-history .procedure-card {
+  min-width: 0;
+  margin: 0;
+}
+
+.appointment-history .procedure-card > .toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.procedure-card > .toolbar h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.procedure-card > .toolbar > span {
+  font-size: 12px;
+}
+
+.appointment-history .procedure-card .time {
+  margin: 10px 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.appointment-history .procedure-card h3 {
+  margin: 16px 0 10px;
+  font-size: 14px;
+}
+
+.appointment-history .procedure-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.appointment-history .procedure-card li {
+  padding-left: 3px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.appointment-history .procedure-card p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.appointment-history .procedure-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.appointment-history .history-materials {
+  min-width: 0;
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.appointment-history .history-materials h3 {
+  margin-top: 0;
+}
+
+.appointment-history .history-materials p {
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.appointment-history.is-financial .history-materials > p:last-child {
+  margin-bottom: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.appointment-history .procedure-card > .notes {
+  margin: 14px 0 0;
+  padding: 12px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-radius: 12px;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.appointment-history > .error {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .appointment-history .history-filters,
+  .appointment-history .history-search {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .appointment-history .history-filters > button {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .appointment-history .history-search input {
+    font-size: 16px;
+  }
+
+  .appointment-history .procedure-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .appointment-history .procedure-card > .toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .appointment-history .history-materials {
+    padding: 12px;
+  }
+}

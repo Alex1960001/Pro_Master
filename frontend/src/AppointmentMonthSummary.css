@@ -1,0 +1,109 @@
+.month-summary,
+.month-summary * {
+  box-sizing: border-box;
+}
+
+.appointment-history .month-summary {
+  min-width: 0;
+  margin: 18px 0;
+}
+
+.month-summary > h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.month-summary .month-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.month-summary .month-summary-grid > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.month-summary-grid dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.month-summary-grid dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.month-summary .month-summary-grid > .summary-final {
+  border-color: var(--accent);
+}
+
+.month-summary .month-summary-grid > .summary-after-materials {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.summary-after-materials dt,
+.summary-after-materials dd {
+  color: var(--accent-text);
+}
+
+.month-summary .month-summary-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .appointment-history .month-summary {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .month-summary .month-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .month-summary .month-summary-grid > div {
+    padding: 12px;
+  }
+
+  .month-summary-grid dd {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .month-summary .month-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.month-summary-grid > .adjustment-positive dd {
+  color: var(--success);
+}
+
+.month-summary-grid > .adjustment-negative dd {
+  color: var(--danger);
+}
+
+.month-summary-grid > .adjustment-neutral dd {
+  color: var(--muted);
+}

@@ -1,0 +1,268 @@
+/* Страница материалов */
+.materials-section {
+  min-width: 0;
+}
+
+.materials-section .clients-layout {
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.materials-section .clients-content,
+.materials-section .clients-list {
+  min-width: 0;
+  gap: 16px;
+}
+
+/* Форма */
+.materials-section .client-form {
+  gap: 16px;
+  border-top: 3px solid var(--mint);
+}
+
+.materials-section .client-form > h2 {
+  margin: 0 0 4px;
+}
+
+.materials-section .client-form > .muted {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.materials-section .client-form > button {
+  width: 100%;
+}
+
+.materials-section .material-cost-preview {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--mint-soft);
+  color: var(--mint);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Поиск */
+.materials-section .clients-search {
+  padding: 18px;
+}
+
+.materials-section .material-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.materials-section .material-checkbox input {
+  flex: 0 0 18px;
+  margin: 0;
+}
+
+.materials-section .materials-filter {
+  margin-top: 16px;
+}
+
+/* Предупреждение */
+.materials-section .materials-warning {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Карточки */
+.materials-section .material-card {
+  min-width: 0;
+  border-left: 3px solid var(--mint);
+}
+
+.materials-section .material-card-low {
+  border-left-color: var(--danger);
+}
+
+.materials-section .material-card > .toolbar {
+  align-items: flex-start;
+}
+
+.materials-section .material-card h2 {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.materials-section .material-low-badge {
+  max-width: 100%;
+  line-height: 1.5;
+}
+
+/* Остаток */
+.materials-section .material-stock {
+  gap: 8px 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--mint-soft);
+}
+
+.materials-section .material-stock strong {
+  min-width: 0;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.materials-section .material-card-low .material-stock {
+  background: var(--danger-bg);
+}
+
+.materials-section .material-card-low .material-stock strong {
+  color: var(--danger);
+}
+
+.materials-section .material-stock > span {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Стоимость и параметры */
+.materials-section .material-card .client-details {
+  gap: 0;
+  margin-top: 16px;
+}
+
+.materials-section .material-card .client-details p {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.materials-section .client-details p + p {
+  border-top: 1px solid var(--border);
+}
+
+.materials-section .client-details .material-value {
+  min-width: 0;
+  color: var(--text);
+}
+
+.materials-section .material-card .notes {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Действия */
+.materials-section .client-actions {
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.materials-section .client-actions button {
+  flex: 1 1 140px;
+  white-space: normal;
+}
+
+/* Планшеты и телефоны */
+@media (max-width: 800px) {
+  .materials-section .clients-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .materials-section .client-form,
+  .materials-section .clients-search,
+  .materials-section .material-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .materials-section .material-stock {
+    padding: 14px;
+  }
+
+  .materials-section .material-checkbox {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .materials-section .material-card .client-details p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+}
+/* Компактные карточки материалов */
+.materials-section .material-card {
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.materials-section .material-card > .toolbar {
+  margin: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+.materials-section .material-card h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.materials-section .material-stock {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.materials-section .material-stock strong {
+  font-size: 25px;
+}
+
+.materials-section .material-stock > span {
+  font-size: 12px;
+}
+
+.materials-section .material-card .client-details {
+  margin-top: 10px;
+}
+
+.materials-section .material-card .client-details p {
+  margin: 0;
+  padding: 7px 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.materials-section .material-card .notes {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.materials-section .material-card > .client-actions {
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.materials-section .material-card > .client-actions button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.materials-section .clients-list {
+  gap: 12px;
+}

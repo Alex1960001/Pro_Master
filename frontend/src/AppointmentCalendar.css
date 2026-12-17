@@ -1,0 +1,729 @@
+.appointment-calendar {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.cal-toolbar,
+.cal-caption,
+.cal-navigation,
+.cal-view-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cal-toolbar {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cal-title {
+  flex: 1;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 18px;
+}
+
+.cal-caption {
+  justify-content: space-between;
+  margin: 16px 0;
+}
+
+.cal-caption .muted {
+  flex: 1 1 280px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cal-navigation button,
+.cal-view-buttons button {
+  padding: 9px 12px;
+}
+
+.cal-time-scroll {
+  max-height: 680px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  scrollbar-gutter: stable;
+}
+
+.cal-time-grid {
+  display: grid;
+  grid-template-columns: 58px repeat(var(--cal-days), minmax(120px, 1fr));
+  min-width: 900px;
+  isolation: isolate;
+}
+
+.cal-time-grid.is-day {
+  min-width: 0;
+  grid-template-columns: 58px minmax(0, 1fr);
+}
+
+.cal-corner,
+.cal-day-heading {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  min-height: 68px;
+  background: var(--surface) !important;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text) !important;
+}
+
+.cal-corner {
+  display: grid;
+  place-items: center;
+  left: 0;
+  z-index: 5;
+  color: var(--muted) !important;
+  font-size: 12px;
+}
+
+.cal-day-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 3px;
+  border-left: 1px solid var(--border);
+}
+
+.cal-day-heading span {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.cal-day-heading strong {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-day-heading.is-today {
+  background: var(--mint-soft) !important;
+  color: var(--mint) !important;
+}
+
+.cal-hours {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--surface);
+}
+
+.cal-hours span {
+  position: absolute;
+  right: 8px;
+  padding-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-day-column {
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+}
+
+.appointment-calendar .cal-slot {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.appointment-calendar .cal-slot:nth-child(even) {
+  border-bottom-style: solid;
+}
+
+.appointment-calendar .cal-slot:hover:not(:disabled) {
+  background: var(--mint-soft);
+}
+
+.appointment-calendar .cal-slot.is-busy {
+  background: var(--surface-soft);
+}
+
+.appointment-calendar .cal-slot:disabled {
+  opacity: 1;
+}
+
+.appointment-calendar .cal-event,
+.appointment-calendar .cal-month-event {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 3px;
+  min-height: 0;
+  padding: 6px 8px;
+  overflow: hidden;
+  text-align: left;
+  background: var(--mint-soft);
+  color: var(--mint);
+  border: 1px solid var(--mint);
+  border-left-width: 3px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.25;
+  box-shadow: none;
+}
+
+.appointment-calendar .cal-event {
+  position: absolute;
+  z-index: 2;
+}
+
+.cal-event > *,
+.cal-month-event > * {
+  display: block;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal-client {
+  font-weight: 700;
+}
+
+.cal-event-status {
+  font-size: 10px;
+}
+
+.appointment-calendar .completed {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.appointment-calendar .cancelled {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-color: var(--border);
+  border-style: dashed;
+}
+
+.appointment-calendar .cal-event:hover:not(:disabled),
+.appointment-calendar .cal-month-event:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.appointment-calendar [aria-pressed="true"].cal-event,
+.appointment-calendar [aria-pressed="true"].cal-month-event {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  z-index: 3;
+}
+
+.cal-month-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.cal-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 700px;
+}
+
+.cal-weekday {
+  padding: 12px 8px;
+  text-align: center;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cal-month-cell {
+  min-width: 0;
+  min-height: 130px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.cal-month-cell.is-outside {
+  background: var(--surface-soft);
+}
+
+.cal-month-cell.is-outside .cal-date-button {
+  color: var(--muted);
+}
+
+.cal-month-cell.is-today {
+  box-shadow: inset 0 3px var(--mint);
+}
+
+.appointment-calendar .cal-date-button {
+  min-height: 32px;
+  padding: 5px 9px;
+  background: transparent;
+  color: var(--text);
+}
+
+.cal-month-events {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.appointment-calendar .cal-month-event {
+  width: 100%;
+  font-size: 10px;
+}
+
+.cal-empty {
+  padding: 18px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.appointment-form-anchor {
+  margin: 24px 0;
+  scroll-margin-top: 20px;
+}
+
+.appointment-form-anchor .login-form {
+  max-width: 620px;
+}
+
+.appointment-date-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .appointment-calendar {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .cal-title {
+    flex-basis: 100%;
+    order: -1;
+    font-size: 16px;
+  }
+
+  .cal-toolbar {
+    justify-content: center;
+  }
+
+  .cal-time-scroll {
+    max-height: 65vh;
+  }
+
+  .cal-view-buttons button,
+  .cal-navigation button {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .appointment-calendar .cal-event {
+    font-size: 12px;
+  }
+}
+/* Сохраняем точную геометрию календаря.
+   Общие стили кнопок не должны увеличивать ячейки. */
+.container .appointment-calendar .cal-slot,
+.container .appointment-calendar .cal-event,
+.container .appointment-calendar .cal-month-event {
+  box-sizing: border-box;
+  min-height: 0;
+}
+
+.container .appointment-calendar .cal-slot {
+  margin: 0;
+  padding: 0;
+}
+
+.container .appointment-calendar .cal-slot:hover,
+.container .appointment-calendar .cal-event:hover,
+.container .appointment-calendar .cal-month-event:hover {
+  transform: none;
+}
+
+/* Мобильная версия */
+@media (max-width: 760px) {
+  .appointment-calendar {
+    min-width: 0;
+    margin-top: 16px;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  /* Управление календарём */
+  .appointment-calendar .cal-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cal-title {
+    order: -1;
+    min-width: 0;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .cal-navigation {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    gap: 8px;
+  }
+
+  .cal-view-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .container .cal-navigation button,
+  .container .cal-view-buttons button {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 6px;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .cal-navigation button:first-child,
+  .cal-navigation button:last-child {
+    font-size: 26px;
+  }
+
+  .appointment-calendar .cal-caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .cal-caption .muted {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .cal-caption > button {
+    width: 100%;
+  }
+
+  /* Прокрутка остаётся внутри календаря */
+  .cal-time-scroll {
+    width: 100%;
+    min-width: 0;
+    max-height: 62vh;
+    max-height: 62dvh;
+    scrollbar-gutter: auto;
+    border-radius: 12px;
+  }
+
+  /* Неделя: прокручивается внутри, не растягивает страницу */
+  .cal-time-grid {
+    min-width: 820px;
+    grid-template-columns: 46px repeat(var(--cal-days), minmax(110px, 1fr));
+  }
+
+  /* День: полностью помещается по ширине */
+  .cal-time-grid.is-day {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+
+  .cal-corner,
+  .container .cal-day-heading {
+    min-height: 58px;
+  }
+
+  .cal-hours span {
+    right: 5px;
+    font-size: 10px;
+  }
+
+  .appointment-calendar .cal-event {
+    padding: 4px 5px;
+    gap: 2px;
+    font-size: 11px;
+  }
+
+  .cal-time-grid.is-day .cal-event {
+    font-size: 12px;
+  }
+
+  /* Месяц: семь колонок без горизонтальной прокрутки */
+  .cal-month-scroll {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cal-month {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .cal-weekday {
+    min-width: 0;
+    padding: 10px 1px;
+    font-size: 10px;
+  }
+
+  .cal-month-cell {
+    min-width: 0;
+    min-height: 96px;
+    padding: 3px;
+  }
+
+  .container .appointment-calendar .cal-date-button {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 0;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .cal-month-events {
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  /* На телефоне записи месяца — цветные полоски.
+     Подробности удобнее смотреть в дневном виде. */
+  .container .appointment-calendar .cal-month-event {
+    width: 100%;
+    height: 8px;
+    min-height: 0;
+    padding: 0;
+    border-width: 1px;
+    border-radius: 4px;
+  }
+
+  .cal-month-event > * {
+    display: none;
+  }
+
+  /* Дата и время в формах — друг под другом */
+  .appointment-date-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* На компьютере остаётся сетка */
+.mobile-schedule {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .appointment-calendar .cal-desktop-content {
+    display: none;
+  }
+
+  .mobile-schedule {
+    display: block;
+    min-width: 0;
+  }
+
+  .ms-navigation {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    gap: 8px;
+  }
+
+  .ms-navigation > button {
+    min-width: 0;
+  }
+
+  .ms-navigation > button:first-child,
+  .ms-navigation > button:last-child {
+    padding: 0;
+    font-size: 28px;
+  }
+
+  .ms-title {
+    margin: 18px 0;
+    font-size: 20px;
+    line-height: 1.4;
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+  }
+
+  .ms-date {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .ms-date input {
+    box-sizing: border-box;
+    max-width: 100%;
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .ms-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .container .mobile-schedule .ms-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 6px 0;
+    border-radius: 12px;
+  }
+
+  .ms-day > span {
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+
+  .ms-day > strong {
+    font-size: 17px;
+  }
+
+  .mobile-schedule .ms-day.is-today {
+    border-color: var(--accent);
+  }
+
+  .mobile-schedule .ms-day[aria-pressed="true"] {
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .ms-add {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+
+  .ms-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .container .mobile-schedule .ms-card {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr) 12px;
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 10px;
+    text-align: left;
+    white-space: normal;
+    color: var(--text);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--mint);
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .ms-time,
+  .ms-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ms-time strong {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-time > span,
+  .ms-details > span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .ms-details > strong {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .ms-details,
+  .ms-time {
+    overflow-wrap: anywhere;
+  }
+
+  .ms-arrow {
+    color: var(--muted);
+    font-size: 24px;
+  }
+
+  .mobile-schedule .ms-card.completed {
+    border-left-color: var(--success);
+  }
+
+  .mobile-schedule .ms-card.cancelled {
+    border-left-color: var(--muted);
+    border-style: dashed;
+  }
+
+  .mobile-schedule .ms-card[aria-pressed="true"] {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .mobile-schedule .ms-card:hover:not(:disabled),
+  .mobile-schedule .ms-day:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .ms-empty {
+    padding: 30px 12px;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .ms-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 12px;
+  }
+}

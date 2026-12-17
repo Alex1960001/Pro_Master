@@ -1,0 +1,148 @@
+/* Блок закупок внутри карточки */
+.materials-section .material-purchases {
+  min-width: 0;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.materials-section .material-purchases > h3 {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Форма новой закупки */
+.materials-section .purchase-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.materials-section .purchase-form > * {
+  min-width: 0;
+}
+
+.materials-section .purchase-form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.materials-section .purchase-form input,
+.materials-section .purchase-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.materials-section .purchase-form textarea {
+  resize: vertical;
+}
+
+.materials-section .purchase-form > .muted {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.materials-section .purchase-form > button {
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+}
+
+/* История закупок */
+.materials-section .purchase-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.materials-section .purchase-list > .muted {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.materials-section .purchase-entry {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--mint);
+  border-radius: 14px;
+}
+
+.materials-section .purchase-entry > .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 12px;
+}
+
+.materials-section .purchase-entry time {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.materials-section .purchase-entry .toolbar > strong {
+  min-width: 0;
+  color: var(--success);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.materials-section .purchase-entry > p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.materials-section .purchase-entry > .notes {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  white-space: pre-wrap;
+}
+
+/* Телефоны */
+@media (max-width: 760px) {
+  .materials-section .material-purchases {
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+
+  .materials-section .purchase-form {
+    padding: 14px;
+    gap: 14px;
+    border-radius: 14px;
+  }
+
+  .materials-section .purchase-entry {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .materials-section .purchase-entry > .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
